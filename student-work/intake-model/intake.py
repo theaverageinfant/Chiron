@@ -4,8 +4,17 @@ class Intake:
         self.output = 0.0
 
     def update(self, request, enabled, detected):
-        # TODO: implement the requirements from the project page.
-        self.output = 0.0
+        self.has_piece = detected
+        if not enabled:
+            self.output = 0.0
+        elif detected and request > 0:
+            self.output = 0.0
+        elif request > 1.0:
+            self.output = 1.0
+        elif request < -1.0:
+            self.output = -1.0
+        else:
+            self.output = request
 
     def stop(self):
         self.output = 0.0
