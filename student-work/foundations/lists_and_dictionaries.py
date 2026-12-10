@@ -12,8 +12,12 @@ print("Detected samples:", detected_count)
 inputs = {"request": 0.5, "enabled": True}
 print("Requested output:", inputs["request"])
 
-high_requests = [0.2, 0.8, 0.4, 0.9]
-
-if high_requests <= 0.5:
-    high_requests.append
-    print("Sufficient values:", high_requests)
+requests = [0.2, 0.8, 0.4, 0.9]
+high_requests = []
+for request in requests:
+    if request > 0.5:
+        high_requests.append(request)
+report = {"limit": 0.5, "high_requests": high_requests}
+print(requests, len(requests))
+print(high_requests, len(high_requests))
+print(report)
